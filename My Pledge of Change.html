@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Pledge of Change</title>
+<meta name="description" content="A personal declaration of integrity, self-improvement, and change.">
+<meta name="color-scheme" content="dark">
+<style>
+:root{
+  --bg:#080808;--bg2:#111111;--text:#F5F5F5;--muted:#858585;--accent:#B08D6A;--line:rgba(245,245,245,.1);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","Segoe UI",Arial,sans-serif;
+  color-scheme:dark;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+:root[data-theme="light"],:root:not([data-theme="light"]){color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#080808}}
+:root[data-theme="dark"]{--bg:#080808}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--accent);color:#080808}
+section{position:relative;padding:clamp(6rem,16vh,12rem) clamp(1.5rem,6vw,4rem)}
+.wrap{max-width:40rem;margin:0 auto}
+:focus-visible{outline:1px solid var(--accent);outline-offset:6px}
+
+/* progress */
+#progress{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:1px;width:100%;transform-origin:left;transform:scaleX(0);background:var(--accent);z-index:20;opacity:.8}
+
+/* hero */
+.hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden;padding-block:6rem}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 42%,rgba(176,141,106,.09),transparent 70%)}
+.sweep{position:absolute;top:-20%;bottom:-20%;left:0;width:45%;background:linear-gradient(100deg,transparent,rgba(245,245,245,.045),transparent);transform:translateX(-120%) skewX(-12deg);animation:sweep 14s cubic-bezier(.4,0,.2,1) 1.5s infinite;pointer-events:none}
+@keyframes sweep{0%{transform:translateX(-120%) skewX(-12deg)}55%,100%{transform:translateX(320%) skewX(-12deg)}}
+.hero>*{position:relative}
+.kicker{font-size:.72rem;letter-spacing:.42em;color:var(--muted);margin:0 0 3rem;padding-left:.42em}
+h1{margin:0;font-family:var(--serif);font-weight:400;line-height:.95;letter-spacing:.02em;font-size:clamp(3.4rem,13vw,10rem)}
+h1 span{display:block}
+.sub{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(1.4rem,3.4vw,2.4rem);color:var(--accent);margin:1.4rem 0 0;letter-spacing:.04em}
+.tag{font-family:var(--serif);font-size:clamp(1.05rem,1.8vw,1.3rem);color:var(--muted);margin:4.5rem 0 0}
+.intro>*{opacity:0;transform:translateY(14px);animation:in 1.6s cubic-bezier(.2,.7,.2,1) forwards}
+.intro>:nth-child(1){animation-delay:.3s}.intro>:nth-child(2){animation-delay:.9s}.intro>:nth-child(3){animation-delay:1.5s}.intro>:nth-child(4){animation-delay:2.2s}
+@keyframes in{to{opacity:1;transform:none}}
+.scroll{position:absolute;bottom:calc(2rem + env(safe-area-inset-bottom,0px));left:50%;width:1px;height:56px;background:var(--line);overflow:hidden}
+.scroll::after{content:"";position:absolute;left:0;top:-50%;width:1px;height:50%;background:var(--text);animation:drop 2.6s ease-in-out 3s infinite}
+@keyframes drop{0%{top:-50%}100%{top:100%}}
+
+/* pledge */
+.pledge{background:linear-gradient(var(--bg),var(--bg2) 12%,var(--bg2) 88%,var(--bg))}
+.pledge h2{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--muted);font-size:1.15rem;margin:0 0 6rem;letter-spacing:.06em}
+.pledge p{font-family:var(--serif);font-size:clamp(1.3rem,2.6vw,1.75rem);line-height:1.75;margin:0 0 5.5rem;color:#d9d9d9}
+.pledge p em{font-style:italic;color:var(--text);box-shadow:inset 0 -1px 0 rgba(176,141,106,.55)}
+.pledge p.final{margin:9rem 0 0;font-size:clamp(1.9rem,5vw,3.4rem);line-height:1.3;letter-spacing:-.005em}
+.pledge p.final .w{color:#3a3a3a;transition:color .9s ease}
+.pledge p.final .w.on{color:var(--text)}
+.pledge p.final .w.hl.on{color:var(--accent);font-style:italic}
+.final-rule{width:3rem;height:1px;background:var(--accent);margin:0 0 3rem;opacity:.8}
+
+/* principles */
+.principles .wrap{max-width:58rem}
+.principles h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.5vw,3.2rem);margin:0 0 5rem}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:1rem 3rem;align-items:baseline;padding:2.2rem 0;border-top:1px solid var(--line);transition:border-color .5s}
+.pr:last-child{border-bottom:1px solid var(--line)}
+.pr h3{margin:0;font-weight:400;font-size:clamp(1.1rem,2.4vw,1.6rem);letter-spacing:.32em;transition:color .5s,letter-spacing .6s}
+.pr p{margin:0;font-family:var(--serif);font-size:1.2rem;line-height:1.6;color:var(--muted);transition:color .5s}
+.pr:hover{border-top-color:rgba(176,141,106,.6)}
+.pr:hover h3{color:var(--accent);letter-spacing:.36em}.pr:hover p{color:var(--text)}
+@media(max-width:640px){.pr{grid-template-columns:1fr}.pr h3{letter-spacing:.24em}.pr:hover h3{letter-spacing:.27em}}
+
+/* lasting */
+.lasting{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;background:#050505;overflow:hidden}
+.glow{position:absolute;left:50%;top:50%;width:min(90vw,60rem);aspect-ratio:1;margin:calc(min(90vw,60rem) / -2) 0 0 calc(min(90vw,60rem) / -2);background:radial-gradient(closest-side,rgba(176,141,106,.1),transparent);will-change:transform;animation:breathe 9s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.55}}
+.lasting .wrap{position:relative;max-width:56rem}
+.lasting small{display:block;font-size:.95rem;line-height:1.8;color:var(--muted);max-width:30rem;margin:0 auto 4rem}
+blockquote{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(1.9rem,5.4vw,4rem);line-height:1.25}
+blockquote span{display:block}
+blockquote span+span{color:var(--accent);font-style:italic;margin-top:.5em}
+
+/* ending */
+.end{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.end h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.2rem,7vw,5.5rem);line-height:1.1;margin:0;letter-spacing:.01em}
+.end .rule{width:1px;height:5rem;background:linear-gradient(var(--accent),transparent);margin:3.5rem auto}
+.end p{font-family:var(--serif);font-style:italic;color:var(--muted);font-size:clamp(1.05rem,2vw,1.35rem);line-height:1.8;margin:0}
+.sig{margin-top:7rem;font-size:.7rem;letter-spacing:.4em;color:var(--accent);padding-left:.4em}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1.4s cubic-bezier(.2,.7,.2,1),transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.rv.on{opacity:1;transform:none}
+.pr.rv:nth-child(2){transition-delay:.08s}.pr.rv:nth-child(3){transition-delay:.16s}.pr.rv:nth-child(4){transition-delay:.24s}.pr.rv:nth-child(5){transition-delay:.32s}
+
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rv,.intro>*{opacity:1;transform:none}
+  .sweep,.scroll{display:none}
+  .pledge p.final .w{color:var(--text)}
+  .pledge p.final .w.hl{color:var(--accent)}
+}
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<main>
+<header class="hero">
+  <div class="sweep" aria-hidden="true"></div>
+  <div class="intro">
+    <p class="kicker">A PERSONAL DECLARATION</p>
+    <h1><span>MY PLEDGE</span></h1>
+    <p class="sub">of Change</p>
+    <p class="tag">“Change begins within.”</p>
+  </div>
+  <div class="scroll" aria-hidden="true"></div>
+</header>
+
+<section class="pledge" aria-labelledby="pledge-title">
+  <div class="wrap">
+    <h2 id="pledge-title" class="rv">My Pledge of Change</h2>
+    <p class="rv">I pledge to never <em>become part of the corruption.</em> I will not allow greed, dishonesty, or personal gain to lose sight of who I aspire to be.</p>
+    <p class="rv">I pledge to <em>work on myself first.</em> Through discipline, education, hard work, and integrity. I will strive to become the best version of myself, refusing to settle for less than what I am capable of achieving.</p>
+    <p class="rv">I believe that change begin within ourselves. <em>A better nation begins with a better me.</em></p>
+    <p class="rv">I aspire to achieve greatness, not only for my own success, but to become someone whose achievements and principles can make my country proud. I may not be able to change the entire nation today, but <em>I can make sure that I am not another reason why it remains unchanged.</em></p>
+    <div class="final-rule rv" aria-hidden="true"></div>
+    <p class="final" id="final">My greatest pledge is to become the change I wish to see. I will work on myself, uphold my principles, and let my growth become an inspiration to my fellow countrymen.</p>
+  </div>
+</section>
+
+<section class="principles" aria-labelledby="pr-title">
+  <div class="wrap">
+    <h2 id="pr-title" class="rv">What I stand for</h2>
+    <div class="pr rv"><h3>INTEGRITY</h3><p>Never exchange what is right for personal gain.</p></div>
+    <div class="pr rv"><h3>DISCIPLINE</h3><p>Work toward becoming better.</p></div>
+    <div class="pr rv"><h3>EDUCATION</h3><p>Never stop learning and improving.</p></div>
+    <div class="pr rv"><h3>RESPONSIBILITY</h3><p>Become accountable for my actions.</p></div>
+    <div class="pr rv"><h3>CHANGE</h3><p>Be the person I wish to see in the world.</p></div>
+  </div>
+</section>
+
+<section class="lasting" aria-label="The lasting commitment">
+  <div class="glow" id="glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <blockquote class="rv">
+      <span>“I may not change the world today.</span>
+      <span>But I can decide what kind of person I become today.”</span>
+    </blockquote>
+  </div>
+</section>
+
+<footer class="end">
+  <h2 class="rv">THE CHANGE<br>STARTS WITH ME.</h2>
+  <div class="rule rv" aria-hidden="true"></div>
+  <p class="rv">A promise to myself.<br>A commitment to my country.<br>A principle for life.</p>
+  <div class="sig rv">MY PLEDGE. MY RESPONSIBILITY. MY LIFETIME.</div>
+</footer>
+</main>
+
+<script>
+(function(){
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var bar=document.getElementById("progress");
+
+  // Split final paragraph into words; highlight key phrase
+  var fin=document.getElementById("final");
+  var hlWords=["become","the","change","I","wish","to","see."];
+  var words=fin.textContent.trim().split(/\s+/);
+  fin.setAttribute("aria-label",words.join(" "));
+  fin.textContent="";
+  var spans=words.map(function(w,i){
+    var s=document.createElement("span");
+    s.className="w"+(i>=6&&i<=12?" hl":"");
+    s.setAttribute("aria-hidden","true");
+    s.textContent=w;
+    fin.appendChild(s);
+    if(i<words.length-1)fin.appendChild(document.createTextNode(" "));
+    return s;
+  });
+
+  // Reveals
+  var els=document.querySelectorAll(".rv");
+  if(reduce||!("IntersectionObserver" in window)){
+    els.forEach(function(e){e.classList.add("on")});
+  }else{
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}});
+    },{threshold:.25,rootMargin:"0px 0px -8% 0px"});
+    els.forEach(function(e){io.observe(e)});
+  }
+
+  var glow=document.getElementById("glow"),lasting=glow.parentNode,ticking=false;
+  function update(){
+    ticking=false;
+    var h=document.documentElement,max=h.scrollHeight-window.innerHeight;
+    bar.style.transform="scaleX("+(max>0?Math.min(1,window.scrollY/max):0)+")";
+    var vh=window.innerHeight;
+    if(!reduce){
+      var r=fin.getBoundingClientRect();
+      var p=(vh*.82-r.top)/(vh*.55+r.height*.4);
+      var n=Math.round(Math.max(0,Math.min(1,p))*spans.length);
+      spans.forEach(function(s,i){s.classList.toggle("on",i<n)});
+      var lr=lasting.getBoundingClientRect();
+      if(lr.bottom>0&&lr.top<vh){glow.style.transform="translateY("+((lr.top+lr.height/2-vh/2)*-.18).toFixed(1)+"px)"}
+    }else{spans.forEach(function(s){s.classList.add("on")})}
+  }
+  function req(){if(!ticking){ticking=true;requestAnimationFrame(update)}}
+  addEventListener("scroll",req,{passive:true});
+  addEventListener("resize",req);
+  update();
+})();
+</script>
+</body>
+</html>
